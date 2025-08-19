@@ -1,0 +1,1 @@
+GET http://eureka:password@localhost:8001/eureka/v2/apps

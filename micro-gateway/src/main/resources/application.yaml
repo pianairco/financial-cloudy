@@ -1,0 +1,30 @@
+server:
+  port: 8000
+
+eureka:
+  instance:
+    prefer-ip-address: false
+  client:
+    service-url:
+      defaultZone: 'http://eureka:password@${app.eureka-server:localhost}:8001/eureka/'
+
+spring:
+  application:
+    name: micro-gateway
+
+  cloud:
+    gateway:
+      server:
+        webflux:
+          discovery:
+            locator:
+              enabled: true
+              lower-case-service-id: true
+
+logging:
+  level:
+    org:
+      springframework:
+        security: DEBUG
+        cloud:
+          gateway: DEBUG

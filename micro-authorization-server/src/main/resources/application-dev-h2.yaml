@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    url: 'jdbc:h2:file:~/financial-cloudy/${h2dbname:h2-db};AUTO_SERVER_PORT=${h2dbport:8090};MODE=PostgreSQL;AUTO_SERVER=TRUE;DATABASE_TO_UPPER=false'
+    driverClassName: 'org.h2.Driver'
+    username: sa
+    password:

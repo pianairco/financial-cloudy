@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: micro-discovery-server
+  security:
+    user:
+      name: eureka
+      password: password
+
+server:
+  port: 8001
+
+eureka:
+  instance:
+    prefer-ip-address: false
+#  instance:
+#    hostname: localhost
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: 'http://eureka:password@${eureka.instance.hostname:localhost}:${server.port:8001}/eureka/'
+#    serviceUrl:
+#      defaultZone: 'http://${eureka.instance.hostname}:2002/eureka/'
+#  server:
+#    wait-time-in-ms-when-sync-empty: 0
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+logging:
+  level:
+    org:
+      springframework:
+        cloud:
+          client:
+            loadbalancer: DEBUG

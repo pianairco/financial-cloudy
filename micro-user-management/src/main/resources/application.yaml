@@ -1,0 +1,43 @@
+server:
+  port: 8003
+
+eureka:
+  instance:
+    prefer-ip-address: false
+  client:
+    service-url:
+      defaultZone: 'http://eureka:password@${app.eureka-server:localhost}:8001/eureka/'
+
+spring:
+  application:
+    name: micro-user-management
+
+  cloud:
+    discovery:
+      enabled: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://micro-gateway/micro-authorization-server
+#      client:
+#        registration:
+#          spring-auth-server:
+#            client-id: test-client
+#            client-secret: test-secret
+#            authorization-grant-type: client_credentials
+#            scope: read
+#            provider: spring-auth-server
+#        provider:
+#          spring-auth-server:
+#            token-uri: http://micro-authorization-server/oauth2/token
+
+logging:
+  level:
+    root: error
+    ir.piana: debug
+    org:
+      springframework: debug
+      apache:
+        hc: error

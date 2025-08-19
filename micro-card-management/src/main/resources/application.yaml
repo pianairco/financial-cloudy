@@ -1,0 +1,35 @@
+server:
+  port: 8004
+
+eureka:
+  instance:
+    prefer-ip-address: false
+  client:
+    service-url:
+      defaultZone: 'http://eureka:password@${app.eureka-server:localhost}:8001/eureka/'
+
+spring:
+  application:
+    name: micro-card-management
+
+  security:
+    oauth2:
+      client:
+        registration:
+          spring-auth-server:
+            client-id: test-client
+            client-secret: test-secret
+            authorization-grant-type: client_credentials
+            scope: read
+            provider: spring-auth-server
+        provider:
+          spring-auth-server:
+            token-uri: http://micro-authorization-server/oauth2/token
+#  security:
+#    oauth2:
+#      resourceserver:
+#        jwt:
+#          issuer-uri: http://localhost:8002
+
+
+

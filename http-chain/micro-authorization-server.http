@@ -1,0 +1,50 @@
+### client_credentials
+POST http://mj-rahmati.stts.net:8002/oauth2/token
+Content-Type: application/x-www-form-urlencoded
+Authorization: Basic dGVzdC1jbGllbnQ6dGVzdC1zZWNyZXQ=
+
+grant_type=client_credentials&scope=openid
+###
+#GET http://mj-rahmati.stts.net:8002/.well-known/jwks.json
+GET http://mj-rahmati.stts.net:8000/micro-authorization-server/.well-known/jwks.json
+
+###
+#GET http://mj-rahmati.stts.net:8002/.well-known/openid-configuration
+GET http://mj-rahmati.stts.net:8000/micro-authorization-server/.well-known/openid-configuration
+###
+### authorization_code
+### call from browser to redirect code
+###GET http://mj-rahmati.stts.net:8002/oauth2/authorize?response_type=code&client_id=user-client&grant_type=authorization_code&scope=openid profile&redirect_uri=http://mj-rahmati.stts.net:8002/login/oauth2/code/oidc-client
+
+###
+POST http://mj-rahmati.stts.net:8002/oauth2/token
+Content-Type: application/x-www-form-urlencoded
+Authorization: Basic dXNlci1jbGllbnQ6c2VjcmV0
+
+grant_type=authorization_code&redirect_uri=http://mj-rahmati.stts.net:8002/login/oauth2/code/oidc-client&code=GqQM739bdsLVKhWYm3v7zAStNKwXC_eD0daTIQ60ScG_WWGu9cdndQlDMeO314Jw7ANF0ymxLi9yJDEki42c2IvPQZYJes8NoRHboFDkz9DjaUnrGu2F5B9yHa6u2mDv
+###
+### redirect url triggered and code send to it
+### get user info by received code
+###
+GET http://mj-rahmati.stts.net:8002/userinfo
+Authorization: Bearer eyJraWQiOiJteS1qd3Qta2V5IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiJ1c2VyIiwiYXVkIjoidXNlci1jbGllbnQiLCJuYmYiOjE3NTU1MjE4OTEsInNjb3BlIjpbIm9wZW5pZCIsInByb2ZpbGUiXSwiaXNzIjoiaHR0cDovL21qLXJhaG1hdGkuc3R0cy5uZXQ6ODAwMiIsImV4cCI6MTc1NTUyMjE5MSwiaWF0IjoxNzU1NTIxODkxLCJqdGkiOiIyNDc1N2M0OC0xNWQ3LTQyYWQtOTlhZS0yYzAwNDM2MDgxYTIifQ.wSukdtDrEcvZMTTk2nkf-jTt3u5VdOCY7BwcY2oON5bd4f6_tfs1ij-Qd5WepsY6k9Z7KYzBl46ljOlJ0mW_wPE9k56rKkf97Bwkajj2PHp3vgimzntk7pNzpnB6WcF6B8YHdCJ1W95Wiw-ZP8fIfv34tATqw4L7O3pPXnYiNY82-OiI1pWQtR3Z0dFLdJwKk0-JwbAnlMj7YQ2bbyVc9j1wr-f6MZS3NV2A1gcDXycwAx-UbHZKpWXuvEfMkKzMvEQNM61HuwkbrMWSV9Ri6eg5e0HXtjMOpP14quO8906xTd1Qvo2gVGlJVqA1TGEkxYe0v1z8oPa8q0ooxeSCQw
+
+###
+### device authorization flow
+###
+POST http://mj-rahmati.stts.net:8002/oauth2/device_authorization
+Content-Type: application/x-www-form-urlencoded
+Authorization: Basic ZGV2aWNlLWNsaWVudDpzZWNyZXQ=
+
+client_id=device-client&scope=profile openid
+###
+### call from device/browser to consent => GET http://mj-rahmati.stts.net:8002/oauth2/device_verification?user_code=TMRQ-ZZJV
+###
+POST http://mj-rahmati.stts.net:8002/oauth2/token
+Content-Type: application/x-www-form-urlencoded
+Authorization: Basic ZGV2aWNlLWNsaWVudDpzZWNyZXQ=
+
+grant_type=urn:ietf:params:oauth:grant-type:device_code&device_code=71BGBAZEyJiWjh2cMLbe6hcZ6kAa861tUUDzsFwEWxic86-FmbVEeKofaitdipDxXdGqcK3fwBvfFpevGXFtdZwjNSdRXJY46mvALzUiP21W4vA29pmGYzHPpoerpWWd
+###
+GET http://mj-rahmati.stts.net:8002/userinfo
+Authorization: Bearer eyJraWQiOiJteS1qd3Qta2V5IiwiYWxnIjoiUlMyNTYifQ.eyJzdWIiOiJ1c2VyIiwiYXVkIjoiZGV2aWNlLWNsaWVudCIsIm5iZiI6MTc1NTUyMDY4OCwic2NvcGUiOlsicHJvZmlsZSJdLCJpc3MiOiJodHRwOi8vbWotcmFobWF0aS5zdHRzLm5ldDo4MDAyIiwiZXhwIjoxNzU1NTI0Mjg4LCJpYXQiOjE3NTU1MjA2ODgsImp0aSI6IjRmZDcwMGQxLTJhMGMtNGYwYS05ODllLTdkNGYzYmRlZDUwNiJ9.cNAEEM8w69jcu2VyFP6iGTBi6_gRaZrtrloQrp9ExnECmsTllkOBsyTjEA41ssDBjYWsKAsgjR1y6cNFQ9UC1A5as5To3tYlY_6-2UTQ6KooGkNX4OBbnBnLotL_0b4PNeSift6UTqhCzgiAqDHdO7OUuYFZyH96y3JOezT9C6A0wso3i6bNwNUm8j_nRkjcx52UAIS5fhAfa563Nsazd9z5N0xnb6nlBH_4QPqKMYWkcxKmrus1uqfzugHXwZpotTrY4fSu51V1TsnKVAqTERR0auplmlfCSZZDMA6v7-N1CWM5ywCYuSrQFxV7qVE5aYN0wby6rma3QK3HuH83NA
